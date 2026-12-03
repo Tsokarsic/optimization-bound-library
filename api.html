@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>题库接口 · 优化理论题库</title><link rel="stylesheet" href="shared.css"></head>
+<body><main style="max-width:1000px;margin:auto;padding:32px 24px;font-family:system-ui,sans-serif;line-height:1.7">
+<nav><a href="index.html">← 返回题库</a>　 <a href="explainer.html">看组库流程</a></nav>
+<h1>题目按顺序，也能按接口读取</h1><p>网页序号0001–1094是阅读顺序；每题仍保留原编号、完整题面和合同。</p>
+<h2>直接点开</h2><ul><li><a href="problem.html?id=0001">第0001题：公式阅读页</a></li><li><a href="data/problems/0001.json">第0001题：完整JSON</a></li><li><a href="data/index.json">全部题目的轻量目录</a></li><li><a href="data/BUILD_RECEIPT.json">来源与完整性记录</a></li></ul>
+<h2>运行本地服务后</h2><pre><code>python3 serve.py --port 8791</code></pre><p>浏览器打开 <code>http://127.0.0.1:8791/</code>。仅供本机阅读，不会启动生成任务。</p>
+<table style="width:100%;border-collapse:collapse;text-align:left"><thead><tr><th>地址</th><th>得到什么</th></tr></thead><tbody>
+<tr><td><a href="api/v1/problems?page=1&page_size=24">/api/v1/problems?page=1&amp;page_size=24</a></td><td>按顺序分页</td></tr>
+<tr><td><a href="api/v1/problems?domain=bilevel">/api/v1/problems?domain=bilevel</a></td><td>只看双层优化</td></tr>
+<tr><td><a href="api/v1/problems?track=algorithm-class">/api/v1/problems?track=algorithm-class</a></td><td>只看算法类题</td></tr>
+<tr><td><a href="api/v1/problems?q=gradient">/api/v1/problems?q=gradient</a></td><td>搜索标题和编号</td></tr>
+<tr><td><a href="api/v1/problems/0001">/api/v1/problems/0001</a></td><td>单题全文与合同</td></tr>
+<tr><td><a href="api/v1/status">/api/v1/status</a></td><td>数据构建与状态</td></tr>
+</tbody></table><p>运行服务前，JSON静态文件和公式阅读页也可离线打开。所有网页内容保留生产筛查层级，不冒称独立600秒录取或数学证明认证。</p>
+</main></body></html>

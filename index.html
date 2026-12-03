@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="优化理论题库：首批 1094 道保留候选，完整题面、来源身份、动态筛选和独立题目接口。">
+  <meta name="color-scheme" content="light">
+  <title>优化理论题库 · 1,094 道首批候选</title>
+  <link rel="stylesheet" href="shared.css">
+  <script defer src="data/index.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body data-page="library">
+  <a class="skip-link" href="#problems">跳到题库</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="index.html" aria-label="优化理论题库首页">
+        <span class="brand-mark" aria-hidden="true">O<span>·</span></span>
+        <span><span class="brand-name">优化理论题库</span><span class="brand-subtitle">OPTIMIZATION PROBLEM LIBRARY</span></span>
+      </a>
+      <nav class="nav" aria-label="主导航">
+        <a class="nav-link active" href="index.html#problems" aria-current="page">题库</a>
+        <a class="nav-link" href="explainer.html">怎么构建</a>
+        <a class="nav-link" href="api.html">API</a><a class="nav-link" href="reports/main.pdf">技术报告 <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="hero" aria-labelledby="hero-title">
+      <p class="eyebrow">优化理论 · 双轨问题生成与审查</p>
+      <div class="hero-grid">
+        <div>
+          <h1 class="hero-title" id="hero-title">从算法与假设，<br>走向一个精确问题。</h1>
+          <p class="hero-copy">浏览首批 1,094 道保留候选。完整题面、原始合同与来源身份逐题可查，覆盖 13 个领域。</p>
+          <div class="hero-actions"><a class="button button-primary" href="#problems">浏览题库 <span aria-hidden="true">↓</span></a><a class="button button-secondary" href="explainer.html">看图理解构建过程 <span aria-hidden="true">→</span></a></div>
+          <p class="hero-footnote">本地离线版 · 首批示例，待统一发布</p>
+        </div>
+        <div class="stats-grid" aria-label="题库与候选空间概况">
+          <div class="stat-card stat-card-featured"><span class="stat-value">1,094</span><span class="stat-label">首批保留候选</span><span class="stat-note">可逐题阅读 · 待统一发布</span></div>
+          <div class="stat-card"><span class="stat-value">40<span class="stat-unit">万</span></span><span class="stat-label">核心候选库存</span><span class="stat-note">具体算法 / 算法类各 20 万</span></div>
+          <div class="stat-card"><span class="stat-value">49,077</span><span class="stat-label">剩余可尝试上界</span><span class="stat-note">具体算法每方法 100 · 算法类每类 500</span></div>
+        </div>
+      </div>
+      <p class="scope-note">库存数量与尝试额度分别统计；失败占额，同方法别名共享额度。49,077 受历史记录缺口影响。保留候选不等于证明认证或统一时长的试解基准。</p>
+    </section>
+
+    <section class="section overview-section" aria-labelledby="flow-title">
+      <div class="section-heading"><div><p class="eyebrow">HOW IT WORKS</p><h2 class="section-title" id="flow-title">一道题怎样形成</h2></div><a class="section-link" href="explainer.html">查看图解与交互演示 <span aria-hidden="true">→</span></a></div>
+      <a class="flow-preview" href="explainer.html" aria-label="查看问题构建流程详情">
+        <span class="flow-step"><span class="flow-number">01</span><span class="flow-title">来源协议</span><span class="flow-copy">固定算法或信息模型</span></span><span class="flow-arrow" aria-hidden="true">→</span>
+        <span class="flow-step"><span class="flow-number">02</span><span class="flow-title">配置组合</span><span class="flow-copy">函数、假设与目标</span></span><span class="flow-arrow" aria-hidden="true">→</span>
+        <span class="flow-step"><span class="flow-number">03</span><span class="flow-title">作者成题</span><span class="flow-copy">写清对象、调参和费用</span></span><span class="flow-arrow" aria-hidden="true">→</span>
+        <span class="flow-step"><span class="flow-number">04</span><span class="flow-title">并行检查</span><span class="flow-copy">数学检查 ∥ 两路联网试解</span></span><span class="flow-arrow" aria-hidden="true">→</span>
+        <span class="flow-step"><span class="flow-number">05</span><span class="flow-title">结果归档</span><span class="flow-copy">保留候选、解自报与缺陷</span></span>
+      </a>
+    </section>
+
+    <section class="section featured-section" aria-labelledby="featured-title">
+      <div class="section-heading"><div><p class="eyebrow">START READING</p><h2 class="section-title" id="featured-title">从这三道题开始</h2></div><span class="section-copy">取自题库原始顺序</span></div>
+      <div class="featured-grid" id="featured-problems" aria-live="polite"><p class="loading-state">正在读取本地题目…</p></div>
+    </section>
+
+    <section class="section library-section" id="problems" aria-labelledby="library-title">
+      <div class="section-heading"><div><p class="eyebrow">PROBLEM LIBRARY</p><h2 class="section-title" id="library-title">题目目录</h2></div><span class="section-copy">连续编号，完整保留原候选 ID</span></div>
+      <div class="library-panel">
+        <form class="filters" id="filter-form" role="search" aria-label="筛选题目">
+          <label class="search-field"><span class="filter-label">搜索</span><span class="search-input-wrap"><svg viewBox="0 0 24 24" aria-hidden="true" class="search-icon"><circle cx="10.8" cy="10.8" r="6.8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><input id="search" name="q" type="search" placeholder="题目、候选 ID、领域…" autocomplete="off"></span></label>
+          <label class="filter-field"><span class="filter-label">领域</span><select id="domain-filter" name="domain"><option value="">全部领域</option></select></label>
+          <label class="filter-field"><span class="filter-label">轨道</span><select id="track-filter" name="track"><option value="">全部轨道</option></select></label>
+          <button class="button button-secondary filter-reset" id="reset-filters" type="button">重置</button>
+        </form>
+        <div class="results-toolbar"><p class="results-count" id="results-count" role="status">正在读取题库…</p><label class="page-size">每页 <select id="page-size" aria-label="每页题数"><option value="24">24 道</option><option value="48">48 道</option></select></label></div>
+        <div class="problem-list" id="problem-list"></div>
+        <div class="empty-state" id="empty-state" hidden><span class="empty-state-mark" aria-hidden="true">∅</span><h3>没有找到符合条件的题目</h3><p>试试更短的关键词，或选择“全部领域”。</p><button class="button button-secondary" id="empty-reset" type="button">清除筛选</button></div>
+        <nav class="pagination" id="pagination" aria-label="题库分页"><span class="page-status" id="page-status"></span><div class="pagination-buttons"><button class="button button-secondary" id="prev-page" type="button">← 上一页</button><button class="button button-secondary" id="next-page" type="button">下一页 →</button></div></nav>
+      </div>
+      <noscript><p class="notice">题目筛选需要浏览器启用 JavaScript。可在 data/problems/ 目录中查看每道题的独立 JSON 文件。</p></noscript>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="shell footer-inner"><span>优化理论题库 <span class="footer-divider">/</span> 本地阅读版</span><span>首批候选，不代表全部可生成问题</span><a href="explainer.html">构建方法与统计口径 <span aria-hidden="true">→</span></a></div></footer>
+</body>
+</html>

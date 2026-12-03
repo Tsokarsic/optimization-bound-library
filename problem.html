@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="优化理论题库完整题面、数学公式、原始合同与独立数据接口。">
+  <meta name="color-scheme" content="light">
+  <title>题目 · 优化理论题库</title>
+  <link rel="stylesheet" href="shared.css">
+  <script defer src="data/problems.js"></script>
+  <script defer src="vendor/marked-15.0.12.min.js"></script>
+  <script defer src="vendor/purify-3.3.1.min.js"></script>
+  <script defer src="render-math.js"></script>
+  <script defer src="vendor/tex-svg-full-3.2.2.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body data-page="problem">
+  <a class="skip-link" href="#statement">跳到完整题面</a>
+  <header class="site-header"><div class="shell header-inner">
+    <a class="brand" href="index.html" aria-label="优化理论题库首页"><span class="brand-mark" aria-hidden="true">O<span>·</span></span><span><span class="brand-name">优化理论题库</span><span class="brand-subtitle">OPTIMIZATION PROBLEM LIBRARY</span></span></a>
+    <nav class="nav" aria-label="主导航"><a class="nav-link active" href="index.html#problems">题库</a><a class="nav-link" href="explainer.html">怎么构建</a><a class="nav-link" href="api.html">API</a><a class="nav-link" href="reports/main.pdf">技术报告 <span aria-hidden="true">↗</span></a></nav>
+  </div></header>
+  <main class="shell problem-page">
+    <div class="breadcrumb"><a href="index.html#problems" id="back-to-library">← 返回题库</a><span aria-hidden="true">/</span><span id="breadcrumb-number">题目</span></div>
+    <div id="problem-error" class="error-state" hidden></div>
+    <div class="problem-layout" id="problem-layout">
+      <aside class="problem-sidebar" aria-label="题目档案">
+        <div class="side-card">
+          <p class="eyebrow">题目档案</p>
+          <dl class="metadata-list">
+            <div><dt class="side-label">阅读序号</dt><dd class="side-value mono" id="detail-id">—</dd></div>
+            <div><dt class="side-label">原候选 ID</dt><dd class="side-value mono" id="detail-candidate">—</dd></div>
+            <div><dt class="side-label">领域</dt><dd class="side-value" id="detail-domain">—</dd></div>
+            <div><dt class="side-label">轨道</dt><dd class="side-value" id="detail-track">—</dd></div>
+            <div><dt class="side-label">题面版本</dt><dd class="side-value" id="detail-version">—</dd></div>
+          </dl>
+          <a class="button button-secondary api-button" id="api-link" href="data/" target="_blank" rel="noopener">独立 JSON 接口 <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="side-card provenance-card">
+          <p class="eyebrow">原始身份 · SHA-256</p>
+          <dl class="metadata-list"><div><dt class="side-label">题面</dt><dd class="side-value mono sha-value" id="statement-sha">—</dd></div><div><dt class="side-label">合同</dt><dd class="side-value mono sha-value" id="contract-sha">—</dd></div></dl>
+        </div>
+        <p class="sidebar-note">首批保留候选，待统一发布。保留状态不等于完整证明认证。</p>
+      </aside>
+      <article class="problem-content">
+        <header class="problem-heading">
+          <div class="problem-eyebrow"><span class="eyebrow" id="problem-number-label">PROBLEM</span><span class="tag" id="problem-track-tag"></span></div>
+          <h1 class="problem-title-large" id="problem-title">正在读取题目…</h1>
+          <p class="problem-description" id="problem-subtitle"></p>
+          <nav class="problem-pager" aria-label="相邻题目"><a class="button button-secondary" id="prev-problem" href="index.html#problems">← 上一题</a><span id="problem-position" class="mono"></span><a class="button button-secondary" id="next-problem" href="index.html#problems">下一题 →</a></nav>
+        </header>
+        <section class="statement-section" aria-labelledby="statement-label">
+          <div class="statement-heading"><h2 class="statement-label" id="statement-label">完整题面</h2><span class="statement-format">原文完整保留 · 数学公式本地渲染</span></div>
+          <p class="notice" id="render-notice" hidden></p>
+          <div class="statement prose" id="statement" tabindex="-1"><p class="loading-state">正在加载本地题面与数学公式…</p></div>
+        </section>
+        <section class="source-disclosures" aria-label="原始数据">
+          <details class="disclosure"><summary>原始数学合同 <span class="disclosure-hint">JSON</span></summary><pre id="bound-contract" class="raw-source"></pre></details>
+          <details class="disclosure"><summary>题面原文 <span class="disclosure-hint">Markdown</span></summary><pre id="statement-source" class="raw-source"></pre></details>
+          <details class="disclosure"><summary>来源与元数据 <span class="disclosure-hint">原始记录</span></summary><pre id="source-metadata" class="raw-source"></pre></details>
+        </section>
+        <div class="bottom-pager"><a class="section-link" id="bottom-back" href="index.html#problems">← 返回题目目录</a><a class="section-link" id="bottom-next" href="index.html#problems">阅读下一题 →</a></div>
+      </article>
+    </div>
+    <noscript><p class="notice">题目阅读需要浏览器启用 JavaScript。原始题面和数学合同保存在 data/problems/ 目录的独立 JSON 文件中。</p></noscript>
+  </main>
+  <footer class="site-footer"><div class="shell footer-inner"><span>优化理论题库 <span class="footer-divider">/</span> 本地阅读版</span><span>题面与合同保持原始身份</span><a href="explainer.html">查看构建方法 <span aria-hidden="true">→</span></a></div></footer>
+</body>
+</html>
