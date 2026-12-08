@@ -4,8 +4,11 @@
   const $ = (id) => document.getElementById(id);
   const source = window.PROBLEM_LIBRARY || window.PROBLEM_LIBRARY_INDEX;
   const records = source && Array.isArray(source.problems) ? source.problems : [];
-  const problems = records.slice().sort((a, b) => Number(a.number) - Number(b.number));
+  const problems = records.slice().sort((a, b) => Number(a.position || a.number) - Number(b.position || b.number));
   const byId = new Map(problems.map((p) => [String(p.id), p]));
+  const historicalSource = window.PROBLEM_HISTORY_INDEX;
+  const historyRecords = historicalSource && Array.isArray(historicalSource.rows) ? historicalSource.rows : [];
+  const historyById = new Map(historyRecords.map((p) => [String(p.id), p]));
   const pageType = document.body.dataset.page;
   const asText = (value) => value == null ? '' : String(value);
   const labelOf = (p, key) => asText(p[key + '_label'] || p[key]);
@@ -48,7 +51,7 @@
       $('pagination').hidden = true;
     }
   };
-  if (!problems.length) { showDataError(); return; }
+  if (!problems.length && !(pageType === 'problem' && historyRecords.length)) { showDataError(); return; }
 
   function initLibrary() {
     const state = {
@@ -103,7 +106,7 @@
       const card = make('a', 'problem-card');
       card.href = problemUrl(p, '');
       const meta = make('div', 'card-meta');
-      meta.append(make('span', 'mono', p.id), make('span', 'tag', labelOf(p, 'track')));
+      meta.append(make('span', 'mono', '稳定号 ' + p.id), make('span', 'tag', labelOf(p, 'track')));
       card.append(meta, make('h3', 'card-title', readableTitle(p)));
       const footer = make('div', 'card-footer');
       footer.append(make('span', '', labelOf(p, 'domain')), make('span', '', '阅读题目 →'));
@@ -130,11 +133,12 @@
         const row = make('a', 'problem-row');
         row.href = problemUrl(p, from);
         row.setAttribute('aria-label', '题目 ' + p.id + '，' + readableTitle(p));
-        const number = make('span', 'problem-number mono', p.id);
+        const number = make('span', 'problem-number mono', p.position || problems.indexOf(p) + 1);
+        number.title = '当前有效列表位置；稳定阅读号 ' + p.id;
         const main = make('div', 'problem-main');
         main.append(make('h3', 'problem-title', readableTitle(p)));
         const meta = make('div', 'problem-meta');
-        meta.append(make('span', '', labelOf(p, 'domain')), make('span', 'meta-separator', '·'), make('span', '', labelOf(p, 'track')), make('span', 'meta-separator', '·'), make('span', 'mono', '原 ID ' + p.candidate_id));
+        meta.append(make('span', '', labelOf(p, 'domain')), make('span', 'meta-separator', '·'), make('span', '', labelOf(p, 'track')), make('span', 'meta-separator', '·'), make('span', 'mono', '稳定号 ' + p.id), make('span', 'meta-separator', '·'), make('span', 'mono', '原 ID ' + p.candidate_id));
         main.append(meta);
         row.append(number, main, make('span', 'problem-open', '阅读 →'));
         list.append(row);
@@ -168,7 +172,7 @@
   }
 
   async function initProblem() {
-    const rawId = query.get('id') || '0001';
+    const rawId = query.get('id') || (problems[0] ? problems[0].id : '0001');
     const normalizedId = /^\d{1,4}$/.test(rawId) ? rawId.padStart(4, '0') : rawId;
     const p = byId.get(normalizedId);
     const from = safeIndexQuery(query.get('from'));
@@ -179,15 +183,63 @@
       $('problem-layout').hidden = true;
       const error = $('problem-error');
       error.hidden = false;
-      error.append(make('h1', '', '没有找到这道题'), make('p', '', '请使用 0001 到 ' + problems[problems.length - 1].id + ' 之间的阅读序号。'));
-      const back = make('a', 'button button-primary', '返回题库'); back.href = returnUrl; error.append(back);
-      document.title = '未找到题目 · 优化理论题库';
+      const historical = historyById.get(normalizedId);
+      if (historical) {
+        const statusLabels = {
+          'remove-solver-reported-solved': '已移出：试解报告完整解',
+          'definition-defect': '已移出：定义缺陷',
+          'repair-failed': '已移出：修订后未入库',
+          'scope-hold': '待决：参数范围', 'scope-unresolved': '待决：参数范围',
+          'pending': '待决：检查未完成', 'review-inconclusive': '待决：检查未结束',
+          'technical-incomplete': '待决：运行未完成',
+          'not-selected-in-this-library': '未纳入当前有效列表'
+        };
+        const status = asText(historical.status || 'not-selected-in-this-library');
+        error.append(make('h1', '', '稳定阅读号 ' + normalizedId + ' · 历史记录'));
+        error.append(make('p', '', '原候选 ID：' + asText(historical.candidate_id)));
+        error.append(make('p', '', (statusLabels[status] || '当前不在有效列表') + '（' + status + '）'));
+        if (historical.reason) error.append(make('p', '', asText(historical.reason)));
+        const path = asText(historical.original_api_path);
+        if (/^data\/original\/\d{4}\.json$/.test(path)) {
+          const original = make('a', 'button button-secondary', '查看同一原身份的原版题面与合同 JSON');
+          original.href = path; error.append(original);
+        }
+        document.title = '历史题目 ' + normalizedId + ' · 优化理论题库';
+      } else {
+        error.append(make('h1', '', '没有找到这个稳定阅读号'), make('p', '', '稳定阅读号允许空缺。请从当前目录选择题目，或核对原链接。'));
+        document.title = '未找到题目 · 优化理论题库';
+      }
+      const back = make('a', 'button button-primary', '返回当前有效题库'); back.href = returnUrl; error.append(back);
       return;
     }
     const position = problems.findIndex((item) => item.id === p.id);
     document.title = '题目 ' + p.id + ' · ' + readableTitle(p) + ' · 优化理论题库';
     $('breadcrumb-number').textContent = '题目 ' + p.id;
-    $('detail-id').textContent = p.id + ' / ' + formatCount(problems.length);
+    $('detail-id').textContent = p.id;
+    $('detail-position').textContent = (p.position || position + 1) + ' / ' + formatCount(problems.length);
+    $('detail-parameters').textContent = (p.selected_parameters || []).join(', ');
+    $('detail-batch').textContent = asText(p.batch_id || '见来源记录');
+    const scope = p.parameter_scope || {};
+    const selected = p.selected_parameters || [];
+    $('scope-selected').textContent = selected.join(', ');
+    $('scope-count').textContent = selected.length + ' 项联合求阶参数';
+    const budget = p.admission && p.admission.budget_parameter_evidence;
+    $('scope-budget').textContent = budget && Array.isArray(budget.parameters)
+      ? budget.parameters.join(', ') : '见题面预算与资源约定';
+    const fixed = Array.isArray(scope.fixed_parameters) ? scope.fixed_parameters : [];
+    const fixedList = $('scope-background-list');
+    fixedList.replaceChildren();
+    fixed.forEach(function(item) {
+      const row = make('div', 'scope-background-item');
+      if (item && typeof item === 'object') {
+        row.append(make('dt', 'mono', asText(item.parameter)),
+          make('dd', '', asText(item.value)));
+        if (item.reason) row.append(make('dd', 'scope-reason', asText(item.reason)));
+      } else row.append(make('dd', '', asText(item)));
+      fixedList.append(row);
+    });
+    if (!fixed.length) fixedList.append(make('dd', '', '具体固定背景与取值以完整题面和合同为准。'));
+    $('scope-uniformity').textContent = asText(scope.constant_uniformity || '比较常数的允许依赖，以完整题面和合同为准。');
     $('detail-candidate').textContent = asText(p.candidate_id);
     $('detail-domain').textContent = labelOf(p, 'domain');
     $('detail-track').textContent = labelOf(p, 'track');
@@ -198,9 +250,15 @@
     $('problem-track-tag').textContent = labelOf(p, 'track');
     $('problem-title').textContent = readableTitle(p);
     $('problem-subtitle').textContent = labelOf(p, 'domain') + ' · 原候选 ID ' + p.candidate_id;
-    $('problem-position').textContent = (position + 1) + ' / ' + formatCount(problems.length);
+    $('problem-position').textContent = '有效列表 ' + (p.position || position + 1) + ' / ' + formatCount(problems.length);
     const apiPath = /^data\/problems\/\d{4}\.json$/.test(asText(p.api_path)) ? p.api_path : 'data/problems/' + p.id + '.json';
     $('api-link').href = apiPath;
+    const originalId = p.lineage && asText(p.lineage.original_reading_id);
+    const originalLink = $('original-version-link');
+    if (/^\d{4}$/.test(originalId || '')) {
+      originalLink.href = 'data/original/' + originalId + '.json';
+      originalLink.hidden = false;
+    }
     const setAdjacent = (id, item, endText) => {
       const el = $(id);
       if (item) { el.href = problemUrl(item, from); el.title = '题目 ' + item.id; }
@@ -213,7 +271,7 @@
     const stringify = (value) => typeof value === 'string' ? value : JSON.stringify(value == null ? null : value, null, 2);
     $('statement-source').textContent = statement;
     $('bound-contract').textContent = stringify(p.bound_contract);
-    $('source-metadata').textContent = stringify({metadata: p.metadata, source: p.source, recipe_id: p.recipe_id, raw_index: p.raw_index});
+    $('source-metadata').textContent = stringify({metadata: p.metadata, source: p.source, selected_parameters: p.selected_parameters, admission: p.admission, lineage: p.lineage, recipe_id: p.recipe_id, raw_index: p.raw_index});
     const target = $('statement');
     const fallback = (message) => {
       const raw = make('pre', 'raw-source', statement || '本地数据未提供题面正文，请查看独立 JSON 接口。');

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>离线公式排版检查</title>
+<style>body{max-width:900px;margin:2rem auto;padding:0 1rem;font:16px/1.7 system-ui}pre{background:#f2f4f7;padding:1rem;overflow:auto}.opt-math-display{display:block;overflow-x:auto}.opt-math-error{color:#9a3412}.opt-math-error-notice{font-size:.85em}table{border-collapse:collapse}td,th{padding:.4rem;border:1px solid #ddd}</style>
+<script defer src="vendor/marked-15.0.12.min.js"></script>
+<script defer src="vendor/purify-3.3.1.min.js"></script>
+<script defer src="render-math.js"></script>
+<script defer src="vendor/tex-svg-full-3.2.2.js"></script>
+<main>
+<h1>离线公式排版检查</h1>
+<p id="status">正在排版…</p>
+<article id="sample"></article>
+<article id="rerender"></article>
+</main>
+<script>
+window.addEventListener('DOMContentLoaded', async function () {
+  var source = [
+    '## 四种定界符与优化符号',
+    'Inline $x_i^2+\\alpha$ and \\(\\mathbb{R}^d\\)；中文、∇ 与 σ。',
+    '$$\\begin{aligned}a_i&=b_i\\\\c&=\\sum_{j=1}^{n}x_j\\end{aligned}$$',
+    '\\[\\inf_{\\eta>0}\\sup_{f\\in\\mathcal{F}}\\mathbb{E}\\|\\nabla f(x_T)\\|^2\\]',
+    '| 参数 | 范围 |', '| --- | --- |', '| $T$ | $T\\ge0$ |',
+    '## 代码与转义',
+    '`$x_i$` 和 ``\\(a_b\\)`` 保持为代码；转义价格 \\$5 保留。',
+    '```tex', '$$a_b$$', '\\(c_d\\)', '```',
+    '    $indented_code$',
+    '## 安全与出错时的原式',
+    '<img src="https://invalid.example/image" onerror="window.__unsafe=1"><script>window.__unsafe=2;<\/script>',
+    '$\\href{javascript:window.__unsafe=3}{x}$',
+    '$\\mmlToken{mi}[href="javascript:window.__unsafe=4"]{x}$',
+    '$\\badcommand{x_i}$'
+  ].join('\n\n');
+  var result = await OptRender.render(document.getElementById('sample'), source);
+  await Promise.all([
+    OptRender.render(document.getElementById('rerender'), '$old_i$'),
+    OptRender.render(document.getElementById('rerender'), '重绘：$new_i$')
+  ]);
+  document.getElementById('status').textContent = '排版结束：' + result.mathCount + ' 个公式，' + result.mathErrors + ' 个预期错误；安全标志：' + (window.__unsafe || 0);
+  document.documentElement.dataset.testComplete = 'true';
+});
+</script>
+</html>

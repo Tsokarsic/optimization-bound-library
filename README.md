@@ -1,21 +1,9 @@
-# 优化理论题库 · 静态发布版
+# 五参数优化题库
 
-这是与本地阅读版页面完全一致的静态网站。四个网页、题目数据、数学渲染组件和报告均保持原始字节；没有 Python 服务、构建器或运行日志。
+当前有效列表含1000题，均已完成绑定版本的入库检查。所选至多5项联合匹配；两路各600秒成功可观察联网活动未报告完整解。未解不证明困难、原创或开放，也不等于严格证明认证。
 
-- [浏览题库](index.html)：1,094 道首批保留候选，可搜索、按领域与轨道筛选并翻页。
-- [阅读第 0001 题](problem.html?id=0001)：完整题面、数学公式、原文、合同和来源身份。
-- [组库图解](explainer.html)：构建流程、技术说明与交互演示。
-- [接口说明](api.html)：静态数据与本地服务接口的区别。
-- [完整技术报告](reports/main.pdf)
+双击index.html可离线阅读；公式、筛选与演示使用包内文件。稳定阅读号允许空缺，列表position仅表示当前有效题中的位置。旧链接保留同一原身份；未入当前主库者显示历史状态及data/original/中的原版JSON。
 
-## 静态数据
+静态接口为data/index.json、data/problems.json、data/problems/ID.json与data/history-index.json。可选本机只读服务：python3 serve.py --port 8791。此目录为生成的待发布成品，生成本身不代表公网已更新。
 
-GitHub Pages 直接提供 `data/index.json`、`data/problems.json` 和 `data/problems/0001.json` 至 `data/problems/1094.json`。这些是静态 JSON 文件。首页和题目页使用包内 JavaScript 数据；阅读、筛选、翻页和公式排版均不依赖服务器接口或外部网络服务。
-
-`api.html` 中的 `/api/v1/...` 是原本地服务的功能示例。GitHub Pages 不运行 Python，也不提供这些动态接口；使用在线站点时请读取上面的 `data/` 静态地址。页面内容仍完整保留，与本地版本相同。
-
-## 状态说明
-
-1,094 份是首批保留候选，尚待统一发布；不表示独立 600 秒 benchmark 录取、数学证明认证、困难性、原创性或开放性认证。原候选编号和完整题面、合同均保留，0001–1094 仅为阅读顺序。
-
-依赖库许可和来源记录位于 `vendor/`。`data/BUILD_RECEIPT.json` 保留数据来源与完整性记录。
+候选池图解、pool-statistics.json、timing-retained.json及reports/技术报告保留2026-12-03原首批历史口径，不能当成本轮库存或耗时。

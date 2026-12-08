@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="优化理论题库：首批 1094 道保留候选，完整题面、来源身份、动态筛选和独立题目接口。">
+  <meta name="description" content="优化理论题库：1000 道已完成入库检查的五参数题目，完整题面、来源身份、动态筛选和独立题目接口。">
   <meta name="color-scheme" content="light">
-  <title>优化理论题库 · 1,094 道首批候选</title>
+  <title>优化理论题库 · 1,000 道五参数题目</title>
   <link rel="stylesheet" href="shared.css">
   <script defer src="data/index.js"></script>
   <script defer src="app.js"></script>
@@ -21,7 +21,7 @@
       <nav class="nav" aria-label="主导航">
         <a class="nav-link active" href="index.html#problems" aria-current="page">题库</a>
         <a class="nav-link" href="explainer.html">怎么构建</a>
-        <a class="nav-link" href="api.html">API</a><a class="nav-link" href="reports/main.pdf">技术报告 <span aria-hidden="true">↗</span></a>
+        <a class="nav-link" href="api.html">API</a><a class="nav-link" href="reports/main.pdf">历史技术报告 <span aria-hidden="true">↗</span></a>
       </nav>
     </div>
   </header>
@@ -31,17 +31,17 @@
       <div class="hero-grid">
         <div>
           <h1 class="hero-title" id="hero-title">从算法与假设，<br>走向一个精确问题。</h1>
-          <p class="hero-copy">浏览首批 1,094 道保留候选。完整题面、原始合同与来源身份逐题可查，覆盖 13 个领域。</p>
+          <p class="hero-copy">浏览当前 1,000 道已完成入库检查的五参数题目。生效题面、合同与原身份逐题可查，覆盖 13 个领域。</p>
           <div class="hero-actions"><a class="button button-primary" href="#problems">浏览题库 <span aria-hidden="true">↓</span></a><a class="button button-secondary" href="explainer.html">看图理解构建过程 <span aria-hidden="true">→</span></a></div>
-          <p class="hero-footnote">本地离线版 · 首批示例，待统一发布</p>
+          <p class="hero-footnote">五参数版 · 当前有效样本 · 支持离线阅读</p>
         </div>
         <div class="stats-grid" aria-label="题库与候选空间概况">
-          <div class="stat-card stat-card-featured"><span class="stat-value">1,094</span><span class="stat-label">首批保留候选</span><span class="stat-note">可逐题阅读 · 待统一发布</span></div>
-          <div class="stat-card"><span class="stat-value">40<span class="stat-unit">万</span></span><span class="stat-label">核心候选库存</span><span class="stat-note">具体算法 / 算法类各 20 万</span></div>
-          <div class="stat-card"><span class="stat-value">49,077</span><span class="stat-label">剩余可尝试上界</span><span class="stat-note">具体算法每方法 100 · 算法类每类 500</span></div>
+          <div class="stat-card stat-card-featured"><span class="stat-value">1,000</span><span class="stat-label">已完成入库检查</span><span class="stat-note">所选至多5项 · 两路各600秒</span></div>
+          <div class="stat-card"><span class="stat-value">40<span class="stat-unit">万</span></span><span class="stat-label">2026-12-03候选核心快照</span><span class="stat-note">具体算法 / 算法类各 20 万</span></div>
+          <div class="stat-card"><span class="stat-value">49,077</span><span class="stat-label">2026-12-03尝试容量上界</span><span class="stat-note">具体算法每方法 100 · 算法类每类 500</span></div>
         </div>
       </div>
-      <p class="scope-note">库存数量与尝试额度分别统计；失败占额，同方法别名共享额度。49,077 受历史记录缺口影响。保留候选不等于证明认证或统一时长的试解基准。</p>
+      <p class="scope-note">候选数、尝试额度与入库数分别统计；40万和49,077为2026-12-03历史快照。当前题目已完成独立检查及两路各600秒有效联网试解；未解不证明困难、原创或开放，也不等于严格证明认证。</p>
     </section>
 
     <section class="section overview-section" aria-labelledby="flow-title">
@@ -56,12 +56,12 @@
     </section>
 
     <section class="section featured-section" aria-labelledby="featured-title">
-      <div class="section-heading"><div><p class="eyebrow">START READING</p><h2 class="section-title" id="featured-title">从这三道题开始</h2></div><span class="section-copy">取自题库原始顺序</span></div>
+      <div class="section-heading"><div><p class="eyebrow">START READING</p><h2 class="section-title" id="featured-title">从这三道题开始</h2></div><span class="section-copy">按当前有效列表位置展示</span></div>
       <div class="featured-grid" id="featured-problems" aria-live="polite"><p class="loading-state">正在读取本地题目…</p></div>
     </section>
 
     <section class="section library-section" id="problems" aria-labelledby="library-title">
-      <div class="section-heading"><div><p class="eyebrow">PROBLEM LIBRARY</p><h2 class="section-title" id="library-title">题目目录</h2></div><span class="section-copy">连续编号，完整保留原候选 ID</span></div>
+      <div class="section-heading"><div><p class="eyebrow">PROBLEM LIBRARY</p><h2 class="section-title" id="library-title">题目目录</h2></div><span class="section-copy">列表位置连续；稳定阅读号与原候选ID保留</span></div>
       <div class="library-panel">
         <form class="filters" id="filter-form" role="search" aria-label="筛选题目">
           <label class="search-field"><span class="filter-label">搜索</span><span class="search-input-wrap"><svg viewBox="0 0 24 24" aria-hidden="true" class="search-icon"><circle cx="10.8" cy="10.8" r="6.8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><input id="search" name="q" type="search" placeholder="题目、候选 ID、领域…" autocomplete="off"></span></label>
@@ -77,6 +77,6 @@
       <noscript><p class="notice">题目筛选需要浏览器启用 JavaScript。可在 data/problems/ 目录中查看每道题的独立 JSON 文件。</p></noscript>
     </section>
   </main>
-  <footer class="site-footer"><div class="shell footer-inner"><span>优化理论题库 <span class="footer-divider">/</span> 本地阅读版</span><span>首批候选，不代表全部可生成问题</span><a href="explainer.html">构建方法与统计口径 <span aria-hidden="true">→</span></a></div></footer>
+  <footer class="site-footer"><div class="shell footer-inner"><span>优化理论题库 <span class="footer-divider">/</span> 本地阅读版</span><span>当前有效样本；候选空间仍可继续扩充</span><a href="explainer.html">构建方法与统计口径 <span aria-hidden="true">→</span></a></div></footer>
 </body>
 </html>
