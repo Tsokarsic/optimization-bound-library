@@ -3,6 +3,7 @@
 <body><main style="max-width:1000px;margin:auto;padding:32px 24px;font-family:system-ui,sans-serif;line-height:1.7">
 <nav><a href="index.html">← 返回题库</a>　 <a href="explainer.html">看组库流程</a></nav>
 <h1>题目按顺序，也能按接口读取</h1><p>当前主库收录1000道已完成入库检查的五参数题目。列表位置连续；稳定阅读号允许空缺，同一原身份不换号。</p>
+<section aria-labelledby="download-heading"><h2 id="download-heading">直接下载题目</h2><p>在线浏览或下载题目，无需下载整个交付包，也无需安装软件。</p><p><a class="button button-primary" href="data/problems.json" download="optimization-bound-library-1000.json">下载全部1000道题（JSON）</a></p><p>包含完整题面、上下界要求、所选参数、领域和稳定编号；当前1000题文件约20.8MB。只想下载某一道题，可在题目阅读页打开完整JSON并保存。</p></section>
 <h2>直接点开</h2><ul><li><a href="problem.html?id=0001">第0001题：公式阅读页</a></li><li><a href="data/problems/0001.json">第0001题：完整JSON</a></li><li><a href="data/index.json">全部题目的轻量目录</a></li><li><a href="data/BUILD_RECEIPT.json">来源与完整性记录</a></li></ul>
 <h2>运行本地服务后</h2><pre><code>python3 serve.py --port 8791</code></pre><p>浏览器打开 <code>http://127.0.0.1:8791/</code>。仅供本机阅读，不会启动生成任务。</p>
 <table style="width:100%;border-collapse:collapse;text-align:left"><thead><tr><th>地址</th><th>得到什么</th></tr></thead><tbody>
